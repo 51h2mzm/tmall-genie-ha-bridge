@@ -1,0 +1,22 @@
+[Unit]
+Description=Tmall Genie Home Assistant bridge
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/tmall-genie-ha-bridge/cloud
+EnvironmentFile=/home/pi/tmall-genie-ha-bridge/.env
+Environment=SKILL_TIMEOUT=1.6
+Environment=LOG_LEVEL=INFO
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/tmall-genie-ha-bridge/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

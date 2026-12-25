@@ -23,7 +23,7 @@
 天猫精灵，家庭助手，查询温湿度
 ```
 
-然后在 Claw 日志里找：
+然后在桥日志里找（`sudo journalctl -u tmall-genie-bridge -f`）：
 
 ```text
 skill intent=query_env deviceOpenId=...
@@ -43,11 +43,11 @@ skill intent=query_env deviceOpenId=...
 - `GENIE_PUSH_ORG_ID`：组织 ID
 - `GENIE_PUSH_TEMPLATE_ID`：上一步的模板 ID
 
-这些值只放在 Claw 的环境变量里，不要写进 Git 或 HA 配置。
+这些值只放在桥的环境变量文件里（当前是 `/home/pi/tmall-genie-ha-bridge/.env`），不要写进 Git 或 HA 配置。
 
-## 5. 配置 Claw 与 HA
+## 5. 配置桥与 HA
 
-Claw 环境变量：
+在 `/home/pi/tmall-genie-ha-bridge/.env` 追加以下内容，然后执行 `sudo systemctl restart tmall-genie-bridge`：
 
 ```text
 GENIE_PUSH_ACCESS_KEY=...
@@ -66,7 +66,7 @@ GENIE_PUSH_TARGET_ID=...
 NOTIFY_SECRET=...
 ```
 
-HA 里合并 `ha/push_notify.yaml`，替换 Claw 域名和 `NOTIFY_SECRET`，然后调用：
+HA 里合并 `ha/push_notify.yaml`，替换为桥域名 `raspberrypi.tail4c407e.ts.net` 和 `.env` 里的 `NOTIFY_SECRET`，然后调用：
 
 ```yaml
 service: script.genie_speak
@@ -77,9 +77,9 @@ data:
 ## 6. 验证顺序
 
 1. 技能请求日志里能看到 `deviceOpenId`；
-2. `GET https://<claw-domain>/health` 返回 `push_configured: true`；
+2. `GET https://raspberrypi.tail4c407e.ts.net/health` 返回 `push_configured: true`；
 3. 先在 HA 里手动调用 `script.genie_speak`；
-4. 看 Claw 日志 `[PUSH]`/错误信息；
+4. 看桥日志（`sudo journalctl -u tmall-genie-bridge -f`）的 `[PUSH]`/错误信息；
 5. 如果推送失败，检查模板审核状态、`IsDebug`、目标类型/ID、AccessKey 权限。
 
 ## 备注

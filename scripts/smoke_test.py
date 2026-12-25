@@ -2,7 +2,7 @@
 """Send mock Tmall Genie skill requests to a running bridge.
 
 Usage:
-  python3 smoke_test.py --base https://xxx.claw.cloud --secret <SKILL_PATH_SECRET>
+  python3 smoke_test.py --base https://raspberrypi.tail4c407e.ts.net --secret <SKILL_PATH_SECRET>
   python3 smoke_test.py --base http://127.0.0.1:8080 --secret <secret> --intent query_env
 
 Only read-only/safe intents are used by default. Do not pass control intents

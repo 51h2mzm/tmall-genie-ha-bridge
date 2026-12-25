@@ -22,7 +22,7 @@
 ## 服务地址
 
 ```text
-https://<claw-domain>/skill/<SKILL_PATH_SECRET>
+https://raspberrypi.tail4c407e.ts.net/skill/<SKILL_PATH_SECRET>
 ```
 
 ## 真机测试句子

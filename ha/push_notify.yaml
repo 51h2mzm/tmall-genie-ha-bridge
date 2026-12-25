@@ -3,7 +3,7 @@
 
 rest_command:
   tmall_genie_speak:
-    url: "https://REPLACE-WITH-CLAW-DOMAIN/notify"
+    url: "https://REPLACE-WITH-BRIDGE-DOMAIN/notify"
     method: POST
     headers:
       Authorization: "Bearer REPLACE-WITH-NOTIFY-SECRET"
