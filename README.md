@@ -83,6 +83,11 @@ sudo docker restart homeassistant
 | `query_plug1_power` | 插座1功率 | 插座1功率/温度 |
 | `turn_on_plug1` | 打开插座1 | 控制插座1 |
 | `turn_off_plug1` | 关闭插座1 | 控制插座1 |
+| `turn_on_plug3` | 打开客厅插座 | 控制插座3（客厅） |
+| `turn_off_plug3` | 关闭客厅插座 | 控制插座3（客厅） |
+| `query_plug3_power` | 查询客厅插座功率 | 插座3功率/温度 |
+| `turn_on_lamp` | 打开台灯 | 控制卧室台灯 |
+| `turn_off_lamp` | 关闭台灯 | 控制卧室台灯 |
 | `test` | 测试通知 | 发送 HA 通知 |
 | 其他/`fallback` | 随便 | “只支持固定指令” |
 

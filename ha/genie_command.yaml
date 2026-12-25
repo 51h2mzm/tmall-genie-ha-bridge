@@ -82,6 +82,65 @@ genie_command:
               response_variable: reply
         - conditions:
             - condition: template
+              value_template: "{{ (intent | default('')) == 'turn_on_plug3' }}"
+          sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: switch.cuco_cn_848350796_v3_on_p_2_1
+            - variables:
+                reply:
+                  speech: "已打开客厅的插座3。"
+            - stop: "turn_on_plug3"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'turn_off_plug3' }}"
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: switch.cuco_cn_848350796_v3_on_p_2_1
+            - variables:
+                reply:
+                  speech: "已关闭客厅的插座3。"
+            - stop: "turn_off_plug3"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'query_plug3_power' }}"
+          sequence:
+            - variables:
+                reply:
+                  speech: >-
+                    插座3当前功率 {{ states('sensor.cuco_cn_848350796_v3_electric_power_p_11_2') }} 瓦，
+                    插头温度 {{ states('sensor.cuco_cn_848350796_v3_temperature_p_12_2') }} 度。
+            - stop: "query_plug3_power"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'turn_on_lamp' }}"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.wo_shi_ou_pu_zhi_neng_hu_yan_tai_deng_pro_ou_pu_zhi_neng_hu_yan_tai_deng_pro
+            - variables:
+                reply:
+                  speech: "已打开台灯。"
+            - stop: "turn_on_lamp"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'turn_off_lamp' }}"
+          sequence:
+            - action: light.turn_off
+              target:
+                entity_id: light.wo_shi_ou_pu_zhi_neng_hu_yan_tai_deng_pro_ou_pu_zhi_neng_hu_yan_tai_deng_pro
+            - variables:
+                reply:
+                  speech: "已关闭台灯。"
+            - stop: "turn_off_lamp"
+              response_variable: reply
+        - conditions:
+            - condition: template
               value_template: "{{ (intent | default('')) == 'test' }}"
           sequence:
             - action: script.test_notification
