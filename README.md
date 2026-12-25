@@ -63,6 +63,7 @@ HA rest_command → 桥 /notify → 阿里消息推送 → 天猫精灵
 - `ha/push_notify.yaml`：HA 主动 TTS 的 `rest_command` 模板（当前 HA 已预置）
 - `docs/TMALL_PUSH.md`：消息推送能力/模板/凭据操作清单
 - `docs/SKILL_INTENTS.md`：意图/示例语料/真机测试句子
+- `docs/ARCHITECTURE.md`：当前消息交互时序图与网络拓扑图（Mermaid）
 - `.github/workflows/docker.yml`：构建并推送 GHCR 镜像（可选）
 
 ## 1. Home Assistant 侧
