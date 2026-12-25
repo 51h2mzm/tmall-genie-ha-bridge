@@ -60,13 +60,13 @@ GENIE_PUSH_TARGET_TYPE=DEVICE_OPEN_ID
 GENIE_PUSH_TARGET_ID=...
 ```
 
-同时配好：
+确保 `.env` 里已有 `NOTIFY_SECRET`（本机已有）。HA 侧已经在 2026-12-25 预置：
 
-```text
-NOTIFY_SECRET=...
-```
+- `configuration.yaml`：`rest_command.tmall_genie_speak`（URL 和 Authorization 分别用 `!secret tmall_notify_url`、`!secret tmall_notify_auth`）
+- `scripts.yaml`：`genie_speak`
+- `secrets.yaml`：`tmall_notify_url`（桥的 `/notify` 地址）、`tmall_notify_auth`（`Bearer <NOTIFY_SECRET>`）
 
-HA 里合并 `ha/push_notify.yaml`，替换为桥域名 `raspberrypi.tail4c407e.ts.net` 和 `.env` 里的 `NOTIFY_SECRET`，然后调用：
+`ha/push_notify.yaml` 是同样的配置模板，可用于其他 HA 实例。配好 `GENIE_PUSH_*` 之前调用会收到桥的 503（预期）。配置完成后调用：
 
 ```yaml
 service: script.genie_speak

@@ -60,7 +60,7 @@ HA rest_command → 桥 /notify → 阿里消息推送 → 天猫精灵
 - `agent/`：树莓派上的 WebSocket Agent
 - `deploy/tmall-genie-bridge.service`：Pi 本机桥的 systemd 单元
 - `ha/genie_command.yaml`：HA 的固定意图脚本
-- `ha/push_notify.yaml`：完成后用于 HA 主动 TTS 的 `rest_command`/脚本示例
+- `ha/push_notify.yaml`：HA 主动 TTS 的 `rest_command` 模板（当前 HA 已预置）
 - `docs/TMALL_PUSH.md`：消息推送能力/模板/凭据操作清单
 - `docs/SKILL_INTENTS.md`：意图/示例语料/真机测试句子
 - `.github/workflows/docker.yml`：构建并推送 GHCR 镜像（可选）
@@ -79,7 +79,7 @@ sudo docker restart homeassistant
 | 意图名 | 例子 | 结果 |
 |---|---|---|
 | `welcome` | 你好 | 欢迎语 |
-| `query_env` | 查询温湿度 | 客厅/卧室温湿度 |
+| `query_env` | 查询温湿度 | 客厅/主卧温湿度 |
 | `query_plug1_power` | 插座1功率 | 插座1功率/温度 |
 | `turn_on_plug1` | 打开插座1 | 控制插座1 |
 | `turn_off_plug1` | 关闭插座1 | 控制插座1 |
@@ -234,7 +234,7 @@ HA 长效令牌在 HA 页面右上角头像 → 用户 → 安全 → 长期访�
 1. 调用词：**家庭助手**；
 2. 语音交互模型里创建意图：
    - `welcome`：示例语料“你好”
-   - `query_env`：“查询温湿度”“客厅和卧室温度多少”
+   - `query_env`：“查询温湿度”“客厅和主卧温度多少”
    - `query_plug1_power`：“插座1功率”“插座1现在多少瓦”
    - `turn_on_plug1`：“打开插座1”
    - `turn_off_plug1`：“关闭插座1”

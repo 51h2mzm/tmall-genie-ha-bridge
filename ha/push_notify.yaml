@@ -1,25 +1,15 @@
-# Merge these two top-level keys into Home Assistant configuration.yaml.
-# Replace the URL and NOTIFY_SECRET before use.
+# Reference template for the HA side (already applied on the current Pi).
+# On the Pi, configuration.yaml holds rest_command.tmall_genie_speak and
+# scripts.yaml holds genie_speak. The URL/Authorization come from secrets.yaml:
+#   tmall_notify_url: "https://raspberrypi.tail4c407e.ts.net/notify"
+#   tmall_notify_auth: "Bearer <NOTIFY_SECRET>"
 
 rest_command:
   tmall_genie_speak:
-    url: "https://REPLACE-WITH-BRIDGE-DOMAIN/notify"
+    url: !secret tmall_notify_url
     method: POST
     headers:
-      Authorization: "Bearer REPLACE-WITH-NOTIFY-SECRET"
+      Authorization: !secret tmall_notify_auth
       Content-Type: "application/json"
     payload: '{{ {"text": message} | tojson }}'
     timeout: 15
-
-genie_speak:
-  alias: 天猫精灵播报
-  description: 通过云端桥让天猫精灵主动说话
-  fields:
-    message:
-      description: 播报内容
-      example: 客厅温度过高，请检查。
-  sequence:
-    - action: rest_command.tmall_genie_speak
-      data:
-        message: "{{ message }}"
-  mode: single

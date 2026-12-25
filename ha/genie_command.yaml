@@ -29,7 +29,7 @@ genie_command:
           sequence:
             - variables:
                 reply:
-                  speech: "家庭助手已上线。你可以问我客厅和卧室的温湿度。"
+                  speech: "家庭助手已上线。你可以问我客厅和主卧的温湿度。"
             - stop: "welcome"
               response_variable: reply
         - conditions:
@@ -41,7 +41,7 @@ genie_command:
                   speech: >-
                     客厅温度 {{ states('sensor.xiaomi_cn_blt_3_1n4sfc7690c01_mini_temperature_p_2_1001') }} 度，
                     湿度 {{ states('sensor.xiaomi_cn_blt_3_1n4sfc7690c01_mini_relative_humidity_p_2_1002') }}%；
-                    卧室温度 {{ states('sensor.xiaomi_cn_blt_3_1n4sgorj8c401_mini_temperature_p_2_1001') }} 度，
+                    主卧温度 {{ states('sensor.xiaomi_cn_blt_3_1n4sgorj8c401_mini_temperature_p_2_1001') }} 度，
                     湿度 {{ states('sensor.xiaomi_cn_blt_3_1n4sgorj8c401_mini_relative_humidity_p_2_1002') }}%。
             - stop: "query_env"
               response_variable: reply
@@ -96,3 +96,16 @@ genie_command:
               speech: "我现在只支持固定指令，暂时不明白「{{ text | default('') }}」这个请求。"
         - stop: "fallback"
           response_variable: reply
+
+genie_speak:
+  alias: 天猫精灵播报
+  description: 通过桥让天猫精灵主动说话
+  fields:
+    message:
+      description: 播报内容
+      example: 客厅温度过高，请检查。
+  sequence:
+    - action: rest_command.tmall_genie_speak
+      data:
+        message: "{{ message }}"
+  mode: single
