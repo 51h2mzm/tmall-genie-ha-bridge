@@ -114,6 +114,14 @@ curl https://<claw-domain>/health
 # {"status":"ok","agents":0,...}
 ```
 
+云端桥部署、但还没上天猫平台时，可以用仓库里的 `scripts/smoke_test.py` 模拟技能请求（只读意图）：
+
+```bash
+python3 scripts/smoke_test.py \
+  --base https://<claw-domain> \
+  --secret <SKILL_PATH_SECRET>
+```
+
 ### 可选：消息推送
 
 需要先在技能平台申请「消息推送」能力，并创建、审核通过一个语音播报模板。之后在 Claw 配：
