@@ -1,0 +1,16 @@
+[Unit]
+Description=Tmall Genie Home Assistant bridge agent
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/ha-genie-agent
+EnvironmentFile=/home/pi/ha-genie-agent/agent.env
+ExecStart=/home/pi/ha-genie-agent/.venv/bin/python /home/pi/ha-genie-agent/agent.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

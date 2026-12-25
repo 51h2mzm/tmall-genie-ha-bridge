@@ -1,0 +1,25 @@
+# Merge these two top-level keys into Home Assistant configuration.yaml.
+# Replace the URL and NOTIFY_SECRET before use.
+
+rest_command:
+  tmall_genie_speak:
+    url: "https://REPLACE-WITH-CLAW-DOMAIN/notify"
+    method: POST
+    headers:
+      Authorization: "Bearer REPLACE-WITH-NOTIFY-SECRET"
+      Content-Type: "application/json"
+    payload: '{{ {"text": message} | tojson }}'
+    timeout: 15
+
+genie_speak:
+  alias: 天猫精灵播报
+  description: 通过云端桥让天猫精灵主动说话
+  fields:
+    message:
+      description: 播报内容
+      example: 客厅温度过高，请检查。
+  sequence:
+    - action: rest_command.tmall_genie_speak
+      data:
+        message: "{{ message }}"
+  mode: single

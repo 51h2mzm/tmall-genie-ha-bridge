@@ -1,0 +1,98 @@
+test_notification:
+  alias: 发送测试通知
+  description: 验证 HA 持久通知链路
+  sequence:
+    - action: persistent_notification.create
+      data:
+        title: "🔔 测试通知"
+        message: "Home Assistant 通知链路正常。"
+        notification_id: test_notification
+  mode: single
+
+genie_command:
+  alias: 天猫精灵语音指令
+  description: 由天猫精灵技能云端桥调用的固定指令入口
+  mode: queued
+  max: 5
+  fields:
+    intent:
+      description: 天猫精灵技能意图名
+      example: query_env
+    text:
+      description: 用户原始语音文本
+      example: 客厅温度多少
+  sequence:
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'welcome' }}"
+          sequence:
+            - variables:
+                reply:
+                  speech: "家庭助手已上线。你可以问我客厅和卧室的温湿度。"
+            - stop: "welcome"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'query_env' }}"
+          sequence:
+            - variables:
+                reply:
+                  speech: >-
+                    客厅温度 {{ states('sensor.xiaomi_cn_blt_3_1n4sfc7690c01_mini_temperature_p_2_1001') }} 度，
+                    湿度 {{ states('sensor.xiaomi_cn_blt_3_1n4sfc7690c01_mini_relative_humidity_p_2_1002') }}%；
+                    卧室温度 {{ states('sensor.xiaomi_cn_blt_3_1n4sgorj8c401_mini_temperature_p_2_1001') }} 度，
+                    湿度 {{ states('sensor.xiaomi_cn_blt_3_1n4sgorj8c401_mini_relative_humidity_p_2_1002') }}%。
+            - stop: "query_env"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'query_plug1_power' }}"
+          sequence:
+            - variables:
+                reply:
+                  speech: >-
+                    插座1当前功率 {{ states('sensor.cuco_cn_2027044216_v3_electric_power_p_11_2') }} 瓦，
+                    插头温度 {{ states('sensor.cuco_cn_2027044216_v3_temperature_p_12_2') }} 度。
+            - stop: "query_plug1_power"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'turn_on_plug1' }}"
+          sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: switch.cuco_cn_2027044216_v3_on_p_2_1
+            - variables:
+                reply:
+                  speech: "已打开插座1。"
+            - stop: "turn_on_plug1"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'turn_off_plug1' }}"
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: switch.cuco_cn_2027044216_v3_on_p_2_1
+            - variables:
+                reply:
+                  speech: "已关闭插座1。"
+            - stop: "turn_off_plug1"
+              response_variable: reply
+        - conditions:
+            - condition: template
+              value_template: "{{ (intent | default('')) == 'test' }}"
+          sequence:
+            - action: script.test_notification
+            - variables:
+                reply:
+                  speech: "测试通知已发送。"
+            - stop: "test"
+              response_variable: reply
+      default:
+        - variables:
+            reply:
+              speech: "我现在只支持固定指令，暂时不明白「{{ text | default('') }}」这个请求。"
+        - stop: "fallback"
+          response_variable: reply

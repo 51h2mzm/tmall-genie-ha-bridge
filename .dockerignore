@@ -1,0 +1,10 @@
+.git
+.github
+agent
+ha
+README.md
+.dockerignore
+.gitignore
+__pycache__
+*.pyc
+.venv
