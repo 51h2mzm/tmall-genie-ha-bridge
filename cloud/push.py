@@ -33,16 +33,21 @@ def _hmac_sha256_hex(secret: str, message: str) -> str:
 
 
 def configured() -> bool:
-    return all(
-        os.getenv(name, "")
-        for name in (
-            "GENIE_PUSH_ACCESS_KEY",
-            "GENIE_PUSH_ACCESS_SECRET",
-            "GENIE_PUSH_TEMPLATE_ID",
-            "GENIE_PUSH_SKILL_ID",
-            "GENIE_PUSH_ORG_ID",
-        )
-    ) and bool(os.getenv("GENIE_PUSH_TARGET_ID", "") or _LAST_DEVICE_OPEN_ID.get("value"))
+    required = (
+        "GENIE_PUSH_ACCESS_KEY",
+        "GENIE_PUSH_ACCESS_SECRET",
+        "GENIE_PUSH_TEMPLATE_ID",
+        "GENIE_PUSH_SKILL_ID",
+    )
+    if not all(os.getenv(name, "") for name in required):
+        return False
+    target_type, target_id = _target()
+    if not target_id:
+        return False
+    # OrganizationId is only required for the union-id target types.
+    if target_type.endswith("_UNION_ID") and not os.getenv("GENIE_PUSH_ORG_ID", ""):
+        return False
+    return True
 
 
 # The skill request carries device.deviceOpenId. Remember it so a later
@@ -52,7 +57,10 @@ _LAST_DEVICE_OPEN_ID: dict[str, str] = {"value": ""}
 
 def remember_device_open_id(device_open_id: Optional[str]) -> None:
     if device_open_id:
-        _LAST_DEVICE_OPEN_ID["value"] = str(device_open_id)
+        value = str(device_open_id).strip()
+        # Smoke tests and latency probes must not replace the real speaker id.
+        if value and value not in {"smoke-test-device", "latency-probe"}:
+            _LAST_DEVICE_OPEN_ID["value"] = value
 
 
 def _target() -> tuple[str, str]:
@@ -79,9 +87,11 @@ async def push_text(text: str) -> tuple[bool, str]:
             "TargetIdentity": target_id,
             "TargetType": target_type,
         },
-        "OrganizationId": os.getenv("GENIE_PUSH_ORG_ID", ""),
         "IsDebug": os.getenv("GENIE_PUSH_IS_DEBUG", "true").lower() != "false",
     }
+    organization_id = os.getenv("GENIE_PUSH_ORG_ID", "")
+    if organization_id:
+        unicast["OrganizationId"] = organization_id
     body = {
         "NotificationUnicastRequest": unicast,
         "TenantInfo": {},

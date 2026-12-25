@@ -272,11 +272,13 @@ token，设置一个随机值，并在桥的 `.env` 里加 `TMALL_TOKEN=<同一�
 
 ## 6. HA 主动播报（需要消息推送能力）
 
-需要先在天猫技能平台申请「消息推送」能力，并创建、审核通过一个语音播报模板。之后在
+需要先在天猫技能平台申请 **消息推送_定制机版**（“普通版”只适用于带屏自定义语音技能和安卓 APP，
+IN糖3 用不了），并创建、审核通过一个语音播报模板（占位符默认 `content`）。之后在
 `/home/pi/tmall-genie-ha-bridge/.env` 追加 `GENIE_PUSH_*` 配置（见 `docs/TMALL_PUSH.md`），
 重启 `tmall-genie-bridge`。`/health` 应返回 `push_configured: true`。
 
-把 `ha/push_notify.yaml` 合并到 HA 配置，并替换其中的域名和 `NOTIFY_SECRET`。典型用法：
+HA 侧已预置 `rest_command.tmall_genie_speak` 和 `script.genie_speak`（URL / Bearer 在
+`secrets.yaml` 的 `tmall_notify_url` / `tmall_notify_auth` 中）。典型用法：
 
 ```yaml
 service: script.genie_speak

@@ -4,14 +4,19 @@
 ## 1. 申请能力
 
 1. 打开 <https://iap.aligenie.com/>，进入已创建的私域技能；
-2. 在“服务/能力”里申请 **消息推送（普通版）**；
+2. 在“后端服务 → 能力权限管理”里申请 **消息推送_定制机版**（页面也可能写“消息推送（定制机和个人技能专用）”）；
 3. 申请通过后，创建语音播报消息模板。
+
+> 不要选“消息推送（普通版）”：官方文档说明普通版只适用于**带屏**自定义语音技能和安卓 APP，IN糖3 无屏用不了。
+> 定制机版对个人技能（私域分享）开放，但开通后该技能不能再分享给他人。
+> 文档：<https://www.yuque.com/qw5nze/wef5x3/bnkymg>
 
 ## 2. 创建播报模板
 
-- 模板里放一个占位符，例如：`${content}`；
-- 记录审核通过后的 **模板 ID**；
-- 记录申请推送时页面上显示的 **OrganizationId**、**技能 ID**。
+- 模板正文里放占位符，写法以平台模板编辑器提示为准（教程示例是 `$(content)`，不是 `${content}`）；
+  桥默认在 `PlaceHolder` 里发送 key=`content`（可用 `GENIE_PUSH_PLACEHOLDER` 改成同名）；
+- 记录审核通过后的 **模板 ID**、**技能 ID**；
+- 若页面上显示 **OrganizationId** 也记录它（仅 `*_UNION_ID` 目标类型必填，`DEVICE_OPEN_ID` 官方文档标为可选）。
 
 “消息推送”和“语音播报模板”通常是两个审核点，具体页面名称以平台为准。
 
@@ -29,7 +34,8 @@
 skill intent=query_env deviceOpenId=...
 ```
 
-把该值作为 `GENIE_PUSH_TARGET_ID`。云端桥默认目标类型是 `DEVICE_OPEN_ID`。
+把该值作为 `GENIE_PUSH_TARGET_ID` 显式写入 `.env`（推荐：桥只在进程内记最近一次 `deviceOpenId`，重启会丢）。
+云端桥默认目标类型是 `DEVICE_OPEN_ID`。smoke test 用的 `smoke-test-device` 不会被记成真实目标。
 
 如果使用用户级 openId/unionId，也可以把 `GENIE_PUSH_TARGET_TYPE` 改成 `USER_OPEN_ID` 或 `USER_UNION_ID`，并填对应的 id。
 
@@ -40,7 +46,7 @@ skill intent=query_env deviceOpenId=...
 - `GENIE_PUSH_ACCESS_KEY`
 - `GENIE_PUSH_ACCESS_SECRET`
 - `GENIE_PUSH_SKILL_ID`：技能 ID，接口里的 `EncodeKey`
-- `GENIE_PUSH_ORG_ID`：组织 ID
+- `GENIE_PUSH_ORG_ID`：组织 ID（仅 `*_UNION_ID` 目标类型必填；页面有就填）
 - `GENIE_PUSH_TEMPLATE_ID`：上一步的模板 ID
 
 这些值只放在桥的环境变量文件里（当前是 `/home/pi/tmall-genie-ha-bridge/.env`），不要写进 Git 或 HA 配置。
@@ -54,11 +60,15 @@ GENIE_PUSH_ACCESS_KEY=...
 GENIE_PUSH_ACCESS_SECRET=...
 GENIE_PUSH_TEMPLATE_ID=...
 GENIE_PUSH_SKILL_ID=...
-GENIE_PUSH_ORG_ID=...
+GENIE_PUSH_PLACEHOLDER=content
 GENIE_PUSH_IS_DEBUG=true
 GENIE_PUSH_TARGET_TYPE=DEVICE_OPEN_ID
 GENIE_PUSH_TARGET_ID=...
+# 仅目标类型为 *_UNION_ID 时必填：
+# GENIE_PUSH_ORG_ID=...
 ```
+
+`GENIE_PUSH_IS_DEBUG=true` 适用于私域/未发布调试阶段；正式发布后按平台要求改。
 
 确保 `.env` 里已有 `NOTIFY_SECRET`（本机已有）。HA 侧已经在 2026-12-25 预置：
 
