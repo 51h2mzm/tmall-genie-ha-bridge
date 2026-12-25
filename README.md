@@ -32,6 +32,7 @@ HA rest_command → 云端桥 /notify → 阿里消息推送 → 天猫精灵
 - `agent/`：树莓派上的 WebSocket Agent
 - `ha/genie_command.yaml`：HA 的固定意图脚本
 - `ha/push_notify.yaml`：完成后用于 HA 主动 TTS 的 `rest_command`/脚本示例
+- `docs/TMALL_PUSH.md`：消息推送能力/模板/凭据操作清单
 - `.github/workflows/docker.yml`：构建并推送 GHCR 镜像
 
 ## 1. Home Assistant 侧
