@@ -1,5 +1,9 @@
 # 当前消息交互逻辑与网络拓扑
 
+可直接打开渲染版 **[architecture.html](diagrams/architecture.html)**（两张 PNG 已内嵌，可离线查看）；
+也可以单独打开 [message-flow.png](diagrams/message-flow.png) 或 [network-topology.png](diagrams/network-topology.png)。
+下文保留 Mermaid 源。
+
 > 状态快照：2026-12-25 22:45 CST。`tmall-genie-bridge`、`ha-genie-agent`、`tailscaled` 均为 active，
 > `/health` 返回 `agents=1`；`push_configured=false`；Pi 蓝牙 `Powered:no`；
 > 插座1 ON、插座3 ON、台灯 OFF。
