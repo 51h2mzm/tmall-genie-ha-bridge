@@ -308,8 +308,9 @@ HA 调用桥的 `/notify`，桥再用阿里消息推送让 IN糖3 说话。HA �
 - **推送失败**：确认模板已审核、`IsDebug` 设置和 `deviceOpenId` 已从桥日志里拿到；见
   `docs/TMALL_PUSH.md`。
 - **IN糖3 同时连着 Pi 蓝牙**：实测连着 Pi 的蓝牙 A2DP 时，平台请求/HA 都正常但用户听不到
-  TTS 播报；在 Pi 上 `bluetoothctl power off` 断开蓝牙后 TTS 正常。要用语音助手时先断开
-  Pi 蓝牙；恢复音乐蓝牙后是否还能播报需再确认。
+  TTS 播报；在 Pi 上 `bluetoothctl power off` 断开蓝牙后 TTS 正常。恢复蓝牙（`power on`）
+  后 A/B 复测仍无播报——蓝牙音乐与语音 TTS 在 IN糖3 上不能同时用，要用语音助手时先断开
+  Pi 蓝牙，或改用其他音乐输出方式。
 
 ## 安全说明
 
